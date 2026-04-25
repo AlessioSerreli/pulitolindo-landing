@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulitolindo — Lavanderia & Stireria a Torino</title>
+  <meta name="description" content="Lavanderia e stireria professionale nel cuore di Torino. Ritiro e consegna a domicilio. Operativi da 20 anni. 4,6 stelle su 5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1d4ed8;
+      --blue-dark:  #1e3a8a;
+      --blue-light: #eff6ff;
+      --accent:     #3b82f6;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --white:      #ffffff;
+      --bg:         #f9fafb;
+      --green:      #16a34a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 80px 0; }
+    .section-sm { padding: 56px 0; }
+    .tag {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    h2.section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: var(--white);
+      padding: 100px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner { position: relative; max-width: 720px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,.9);
+    }
+    .hero-badge .dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
+    .hero h1 {
+      font-size: clamp(32px, 5.5vw, 54px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: normal; color: #93c5fd; }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 40px;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.3); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { color: #fff; }
+    .hero-microcopy {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .micro-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: rgba(255,255,255,.65);
+    }
+    .micro-item svg { flex-shrink: 0; }
+    .stars { color: #fbbf24; font-size: 15px; margin-right: 4px; }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .proof-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .proof-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .proof-stat strong {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1;
+    }
+    .proof-divider { width: 1px; height: 36px; background: var(--border); }
+
+    /* ── PROBLEMA ── */
+    .problema { background: var(--white); }
+    .problema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .problema-visual {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-radius: 20px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .pain-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .pain-text { font-size: 14px; line-height: 1.5; color: var(--text); font-weight: 500; }
+    .pain-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── SOLUZIONE ── */
+    .soluzione { background: var(--blue-dark); color: white; }
+    .soluzione .section-sub { color: rgba(255,255,255,.7); }
+    .soluzione-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .soluzione-card p { color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.7; }
+    .soluzione-card p + p { margin-top: 16px; }
+    .soluzione strong { color: #93c5fd; }
+
+    /* ── BENEFICI ── */
+    .benefici { background: var(--bg); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .benefit-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .benefit-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); transform: translateY(-3px); }
+    .benefit-icon {
+      width: 48px; height: 48px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .benefit-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .benefit-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── TESTIMONIANZE ── */
+    .testimonials { background: var(--white); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .testi-stars { color: #fbbf24; font-size: 16px; margin-bottom: 14px; }
+    .testi-text { font-size: 15px; line-height: 1.7; color: var(--text); margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 15px;
+      flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 600; }
+    .testi-role { font-size: 12px; color: var(--muted); }
+
+    /* ── COME FUNZIONA ── */
+    .come-funziona { background: var(--bg); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 20px);
+      right: calc(16.66% + 20px);
+      height: 2px;
+      background: var(--border);
+    }
+    .step { text-align: center; position: relative; }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--blue);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(29,78,216,.3);
+    }
+    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .orari-box {
+      margin-top: 56px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    .orari-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    .orari-row { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 8px; font-size: 14px; }
+    .orari-row .day { font-weight: 500; }
+    .orari-row .time { color: var(--muted); }
+    .orari-addr { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .orari-addr a { color: var(--blue); text-decoration: none; font-weight: 500; }
+
+    /* ── OBIEZIONI ── */
+    .obiezioni { background: var(--white); }
+    .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .obj-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color .2s;
+    }
+    .obj-card:hover { border-color: var(--accent); }
+    .obj-q { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
+    .obj-q::before { content: '?'; background: var(--blue-light); color: var(--blue); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+    .obj-a { font-size: 14px; color: var(--muted); line-height: 1.6; padding-left: 34px; }
+
+    /* ── OFFERTA ── */
+    .offerta { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 40px; }
+    .service-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .service-icon { font-size: 24px; flex-shrink: 0; }
+    .service-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .service-text p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .offerta-note {
+      background: linear-gradient(135deg, var(--blue-light), #dbeafe);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 14px;
+      color: var(--blue-dark);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ── CTA FINALE ── */
+    .cta-finale {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      text-align: center;
+      padding: 100px 0;
+    }
+    .cta-finale h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; margin-bottom: 16px; }
+    .cta-finale p { font-size: 18px; color: rgba(255,255,255,.7); margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-btn-big {
+      display: inline-block;
+      background: var(--white);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+      transition: transform .15s;
+    }
+    .cta-btn-big:hover { transform: translateY(-3px); }
+    .cta-alt {
+      margin-top: 20px;
+      font-size: 14px;
+      color: rgba(255,255,255,.5);
+    }
+    .cta-alt a { color: rgba(255,255,255,.7); text-decoration: none; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--white); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 20px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: inherit;
+    }
+    .faq-q:hover { color: var(--blue); }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      transition: transform .25s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+      padding-bottom: 0;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f172a;
+      color: rgba(255,255,255,.5);
+      padding: 40px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-logo { font-size: 16px; font-weight: 800; color: white; }
+    .footer-logo span { color: #60a5fa; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,.4); text-decoration: none; }
+    .footer-links a:hover { color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .problema-grid,
+      .benefits-grid,
+      .testi-grid,
+      .steps,
+      .obj-grid,
+      .services-grid { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .proof-divider { display: none; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .orari-box { flex-direction: column; gap: 16px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">Pulito<span>Lindo</span></a>
+    <ul class="nav-links">
+      <li><a href="#come-funziona">Come funziona</a></li>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#testimonianze">Recensioni</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="tel:+39XXXXXXXXXX" class="nav-cta">Chiama ora</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Operativi da oltre 20 anni nel cuore di Torino
+      </div>
+      <h1>I tuoi vestiti puliti, stirati e pronti.<br /><em>Senza che tu muova un dito.</em></h1>
+      <p class="hero-sub">
+        Ritiro e consegna a domicilio in tutta Torino. Oppure passa da noi in Via della Misericordia, 4d — ti aspettiamo con professionalità e un sorriso.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+39XXXXXXXXXX" class="btn-primary">📞 Prenota il ritiro a domicilio</a>
+        <a href="#come-funziona" class="btn-secondary">
+          Come funziona
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-microcopy">
+        <span class="micro-item">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Nessun abbonamento richiesto
+        </span>
+        <span class="micro-item">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Gestione urgenze disponibile
+        </span>
+        <span class="micro-item">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="stars">★★★★★</span> 4,6/5 su 36 recensioni
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ PROOF BAR ══ -->
+<div class="proof-bar">
+  <div class="container proof-bar-inner">
+    <div class="proof-stat">
+      <strong>20+</strong>
+      anni di attività
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>4,6 ★</strong>
+      media recensioni
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>36</strong>
+      recensioni verificate
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>2</strong>
+      modalità di servizio
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>Torino</strong>
+      centro — Via della Misericordia
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ PROBLEMA ══ -->
+<section class="section problema">
+  <div class="container">
+    <div class="problema-grid">
+      <div>
+        <span class="tag">Il problema</span>
+        <h2 class="section-title">Quante ore hai già perso con lavatrici e ferro da stiro?</h2>
+        <p style="font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:20px;">
+          Tra lavoro, figli, commissioni e vita sociale, il bucato è sempre l'ultima cosa che vorresti fare — ma è impossibile ignorarlo.
+        </p>
+        <p style="font-size:16px;color:var(--muted);line-height:1.7;">
+          La lavatrice che gira tre volte. I capi delicati che non sai come lavare. La camicia da stirare alle 7 di mattina perché hai una riunione importante. <strong style="color:var(--text);">E se ci fosse qualcuno che se ne occupa al posto tuo — bene, in tempi certi, senza stress?</strong>
+        </p>
+      </div>
+      <div class="problema-visual">
+        <div class="pain-item">
+          <div class="pain-icon">😩</div>
+          <div>
+            <div class="pain-text">La lavatrice finisce ma non hai tempo di stendere</div>
+            <div class="pain-sub">E i vestiti restano lì ad ammuffire per ore</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">😰</div>
+          <div>
+            <div class="pain-text">La camicia per domani mattina è ancora spiegazzata</div>
+            <div class="pain-sub">Ferro da stiro alle 23:00 — di nuovo</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">🤔</div>
+          <div>
+            <div class="pain-text">Non sai come lavare quel capo delicato</div>
+            <div class="pain-sub">E non vuoi rischiare di rovinarlo</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">⏰</div>
+          <div>
+            <div class="pain-text">Hai bisogno di qualcosa per domani — urgente</div>
+            <div class="pain-sub">Ma non sai dove rivolgerti di fiducia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SOLUZIONE ══ -->
+<section class="section soluzione">
+  <div class="container">
+    <span class="tag" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);">La soluzione</span>
+    <h2 class="section-title">Pulitolindo è la lavanderia che i torinesi si passano di bocca in bocca da 20 anni.</h2>
+    <p class="section-sub">Non siamo un'app. Non siamo una catena anonima.</p>
+    <div class="soluzione-card">
+      <p>
+        Siamo una struttura fisica nel <strong>cuore di Torino</strong>, gestita da persone reali che conoscono i tessuti, rispettano i tuoi capi e ti chiamano per nome.
+      </p>
+      <p>
+        <strong>Lavaggio professionale, stireria di precisione, ritiro e consegna a domicilio.</strong> Tutto in un posto solo, con vent'anni di esperienza dietro. Ogni capo trattato con la cura che merita — dai tessuti più resistenti ai più delicati.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ BENEFICI ══ -->
+<section class="section benefici">
+  <div class="container">
+    <span class="tag">Perché sceglierci</span>
+    <h2 class="section-title">Quello che ottieni davvero</h2>
+    <p class="section-sub">Non vendiamo servizi. Restituiamo tempo libero e capi perfetti.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">✨</div>
+        <h3>Capi restituiti perfetti</h3>
+        <p>Nessun segno di lavaggio approssimativo. Ogni pezzo trattato secondo il tessuto e le istruzioni del produttore.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏠</div>
+        <h3>Ritiro e consegna a domicilio</h3>
+        <p>Prenoti, passiamo noi, riportiamo tutto pronto. Zero spostamenti, zero attese in negozio.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Gestione urgente</h3>
+        <p>Hai bisogno di qualcosa per domani? Chiamaci — valutiamo e facciamo il possibile. Succede più spesso di quanto pensi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">👔</div>
+        <h3>Stiratura professionale</h3>
+        <p>Camicie, abiti, lenzuola, tende: tutto liscio come se uscisse da una sartoria. Nessuna piega fuori posto.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>Personale di fiducia</h3>
+        <p>Non un call center anonimo. Persone reali, sempre disponibili, che risolvono i problemi senza farti aspettare.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏪</div>
+        <h3>Self-service disponibile</h3>
+        <p>Preferisci fare tu? Le nostre macchine sono a tua disposizione durante tutto l'orario di apertura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TESTIMONIANZE ══ -->
+<section class="section testimonials" id="testimonianze">
+  <div class="container">
+    <span class="tag">Recensioni reali</span>
+    <h2 class="section-title">Lo dicono i nostri clienti</h2>
+    <p class="section-sub">4,6 stelle su 5 basate su 36 recensioni verificate.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Porto qui i miei abiti da lavoro da tre anni. Mai un problema, sempre puntuali e precisi. Personale gentilissimo. Consiglio a tutti."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Marco T.</div>
+            <div class="testi-role">Cliente abituale · Torino</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Avevo bisogno di un servizio urgente per un abito da cerimonia. Mi hanno aiutato in giornata, con professionalità e gentilezza. Tornerò sicuramente."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">G</div>
+          <div>
+            <div class="testi-name">Giulia R.</div>
+            <div class="testi-role">Torino centro</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finalmente una lavanderia seria. Prezzi onesti, personale cordiale e il ritiro a domicilio è comodissimo. Non torno più a fare il bucato da sola."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">F</div>
+          <div>
+            <div class="testi-name">Federica M.</div>
+            <div class="testi-role">Cliente da 2 anni</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ COME FUNZIONA ══ -->
+<section class="section come-funziona" id="come-funziona">
+  <div class="container">
+    <span class="tag">Come funziona</span>
+    <h2 class="section-title">Tre passi e il bucato è risolto.</h2>
+    <p class="section-sub">Nessuna app da installare, nessun account da creare.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Contattaci</h3>
+        <p>Chiamaci o scrivici. Ti confermiamo l'appuntamento in pochi minuti e concordiamo la fascia oraria che preferisci.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Passiamo da te</h3>
+        <p>Veniamo noi a ritirare i tuoi capi. Zero spostamenti, zero code. Sei a casa o in ufficio — fa lo stesso.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Li riportiamo pronti</h3>
+        <p>Puliti, stirati e imballati. Pronti da riporre nell'armadio. Nessuna sorpresa, nessun ritardo non comunicato.</p>
+      </div>
+    </div>
+    <div class="orari-box">
+      <div>
+        <h3>📍 Vieni in negozio</h3>
+        <div class="orari-row"><span class="day">Lunedì – Venerdì</span><span class="time">08:30–13:00 · 15:00–19:30</span></div>
+        <div class="orari-row"><span class="day">Sabato</span><span class="time">08:30–13:00</span></div>
+        <div class="orari-row"><span class="day">Domenica</span><span class="time" style="color:#ef4444;">Chiuso</span></div>
+        <p class="orari-addr">📌 <a href="https://maps.google.com/?q=Via+della+Misericordia+4d+Torino" target="_blank" rel="noopener">Via della Misericordia, 4d — 10122 Torino</a></p>
+      </div>
+      <div style="border-left:1px solid var(--border);padding-left:32px;flex:1;">
+        <h3>🏠 Ritiro a domicilio</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">
+          Disponibile su prenotazione nelle fasce orarie concordate. Contattaci per organizzare il primo ritiro — ti spieghiamo tutto in meno di 2 minuti.
+        </p>
+        <a href="tel:+39XXXXXXXXXX" class="btn-primary" style="display:inline-block;margin-top:16px;background:var(--blue);color:white;font-size:14px;padding:12px 22px;">
+          📞 Chiama per prenotare
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ OBIEZIONI ══ -->
+<section class="section obiezioni">
+  <div class="container">
+    <span class="tag">Hai dubbi?</span>
+    <h2 class="section-title">Le domande che ti stai facendo</h2>
+    <p class="section-sub">Rispondiamo prima che tu debba chiederlo.</p>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-q">E se ho capi delicati o difficili?</div>
+        <p class="obj-a">È esattamente per questo che esistiamo. Venti anni di esperienza su ogni tipo di tessuto: lana, seta, lino, abbigliamento tecnico. Hai dubbi? Chiamaci prima — ti diciamo subito cosa possiamo fare.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Il ritiro a domicilio costa molto di più?</div>
+        <p class="obj-a">No. Il servizio è pensato per essere accessibile. Il costo aggiuntivo è contenuto — e ti fa risparmiare tempo, benzina e stress. Per la maggior parte dei clienti ne vale assolutamente la pena.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">E se c'è un problema con un mio capo?</div>
+        <p class="obj-a">In vent'anni abbiamo imparato a gestire anche gli imprevisti. Comunichiamo sempre e, quando necessario, troviamo una soluzione concreta a tutela del cliente. Le nostre recensioni lo confermano.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Quanto tempo ci vuole?</div>
+        <p class="obj-a">Per la lavanderia standard, di solito 24–48 ore. Per urgenze, contattateci direttamente: valutiamo caso per caso. Spesso riusciamo a fare molto di più di quello che ci si aspetta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SERVIZI INCLUSI ══ -->
+<section class="section offerta" id="servizi">
+  <div class="container">
+    <span class="tag">Cosa offriamo</span>
+    <h2 class="section-title">Un servizio completo, in un posto solo.</h2>
+    <p class="section-sub">Dall'urgenza quotidiana ai capi più delicati: ci occupiamo di tutto.</p>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">🫧</div>
+        <div class="service-text">
+          <h4>Lavanderia professionale</h4>
+          <p>Lavaggio, centrifuga e trattamento tessuti con prodotti di qualità selezionati.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">👔</div>
+        <div class="service-text">
+          <h4>Stireria di precisione</h4>
+          <p>Camicie, pantaloni, abiti, lenzuola e biancheria casa. Risultato sartoriale.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🚗</div>
+        <div class="service-text">
+          <h4>Ritiro e consegna a domicilio</h4>
+          <p>Su prenotazione, nelle fasce orarie concordate. Comodo e senza pensieri.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🏪</div>
+        <div class="service-text">
+          <h4>Self-service</h4>
+          <p>Macchine disponibili durante tutto l'orario di apertura per chi preferisce fare da sé.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🛏️</div>
+        <div class="service-text">
+          <h4>Biancheria casa e ingombri</h4>
+          <p>Piumoni, coperte, tende, tovaglie. Tutto quello che non rientra in lavatrice.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">👥</div>
+        <div class="service-text">
+          <h4>Assistenza personale</h4>
+          <p>Personale in loco per consigli, preventivi e gestione urgenze. Persone reali.</p>
+        </div>
+      </div>
+    </div>
+    <div class="offerta-note">
+      <span style="font-size:22px;">💡</span>
+      <span>Prezzi chiari, nessuna sorpresa in fattura. Contattaci per un preventivo su misura — ti rispondiamo subito.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA FINALE ══ -->
+<section class="cta-finale">
+  <div class="container">
+    <h2>Pronto a liberarti del bucato, una volta per tutte?</h2>
+    <p>Prenota il ritiro adesso — ci pensiamo noi. Nessun abbonamento, nessun vincolo.</p>
+    <a href="tel:+39XXXXXXXXXX" class="cta-btn-big">📞 Prenota il ritiro a domicilio</a>
+    <p class="cta-alt">
+      Oppure passa direttamente in negozio →
+      <a href="https://maps.google.com/?q=Via+della+Misericordia+4d+Torino" target="_blank" rel="noopener">Via della Misericordia, 4d — Torino</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ══ FAQ ══ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <span class="tag">FAQ</span>
+    <h2 class="section-title" style="text-align:center;">Domande frequenti</h2>
+    <br />
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Fate anche lavaggio di coperte, piumini e tende?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Sì. Gestiamo anche ingombri difficili come piumoni, coperte matrimoniali, tende e biancheria da casa. Contattaci per un preventivo — di solito ti rispondiamo in pochi minuti.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Posso portare i capi senza prenotazione?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Certo. Puoi venire direttamente in negozio durante gli orari di apertura senza prenotare. Per il ritiro a domicilio, invece, è necessario concordare l'appuntamento in anticipo.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Come comunicate se c'è un ritardo nella consegna?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Ci teniamo molto alla comunicazione. In caso di imprevisti, avvisiamo il prima possibile e, dove necessario, troviamo una soluzione a tutela del cliente. Nessun ritardo viene ignorato.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Siete aperti il sabato pomeriggio?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">No. Il sabato siamo disponibili solo la mattina, dalle 08:30 alle 13:00. Dal lunedì al venerdì siamo aperti 08:30–13:00 e 15:00–19:30. La domenica siamo chiusi.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Posso indicare preferenze su temperatura o prodotti di lavaggio?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Sì. Se hai allergie, tessuti particolari o preferenze specifiche, comunicacelo all'arrivo o al momento della prenotazione. Lo annotiamo e lo rispettiamo — sempre.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Dove siete esattamente?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Siamo in Via della Misericordia, 4d — Torino 10122, nel pieno centro città. Facile da raggiungere a piedi, in metro o con i mezzi pubblici. <a href="https://maps.google.com/?q=Via+della+Misericordia+4d+Torino" target="_blank" rel="noopener" style="color:var(--blue);">Apri su Google Maps →</a></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Avete un programma fedeltà per clienti abituali?
+          <svg class="faq-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="faq-a">Chiedilo direttamente in negozio — il personale ti illustra le opzioni disponibili per i clienti abituali. Molti dei nostri clienti ci portano i capi da anni, e teniamo a premiare la fiducia.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">Pulito<span>Lindo</span> <span style="font-size:12px;font-weight:400;color:rgba(255,255,255,.35);margin-left:8px;">Lavanderia & Stireria · Torino</span></div>
+    <div class="footer-links">
+      <a href="tel:+39XXXXXXXXXX">📞 Chiama</a>
+      <a href="https://maps.google.com/?q=Via+della+Misericordia+4d+Torino" target="_blank" rel="noopener">📍 Dove siamo</a>
+      <a href="#faq">FAQ</a>
+      <a href="#servizi">Servizi</a>
+    </div>
+    <div style="font-size:12px;">© 2024 Pulitolindo · Via della Misericordia, 4d — 10122 Torino</div>
+  </div>
+</footer>
+
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll offset for sticky nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
